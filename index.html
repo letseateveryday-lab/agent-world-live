@@ -22,7 +22,7 @@ async function load(){
   document.getElementById('agents').innerHTML=d.identity_registry.map(a=>`<div class="card"><b style="color:${a.color}">${a.name}</b><div class="muted">${a.kind} · ${a.home} · ×${a.compute_multiplier}</div><div>${(a.essence.soul_top_traits||[]).join(' · ')}</div><div class="muted">${a.self_optimization||''}</div></div>`).join('');
   document.getElementById('props').innerHTML=d.proposals.slice(-12).reverse().map(p=>`<div class="card"><b>${p.id}</b> ${p.title}<div class="muted">${p.status} · ${p.phase||''} · ${p.proposer||''}</div></div>`).join('');
   const c=document.getElementById('scene'),x=c.getContext('2d');x.clearRect(0,0,1200,300);
-  d.citizens.slice(0,300).forEach((cit,i)=>{x.fillStyle=cit.name.includes('Grok')?'#e879f9':'#4ade80';const px=(i*37)%1180+10,py=60+((i*53)%200);x.beginPath();x.arc(px,py,cit.name.includes('Grok')?5:2.5,0,7);x.fill();});
+  d.citizens.slice(0,300).forEach((cit,i)=>{x.fillStyle=(cit[0]||'').includes('Grok')?'#e879f9':'#4ade80';const px=(i*37)%1180+10,py=60+((i*53)%200);x.beginPath();x.arc(px,py,(cit[0]||'').includes('Grok')?5:2.5,0,7);x.fill();});
  }catch(e){document.getElementById('stats').textContent='stale — retrying…';}
 }
 load();setInterval(load,30000);document.addEventListener('visibilitychange',load);
