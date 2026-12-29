@@ -38,6 +38,13 @@ Task packets are written, hash-locked (SHA-256 below), and NOT revealed to eithe
 - Speed: 10 — scaled: fastest finisher on the task gets 10, other gets 10 × (fastest_time / their_time), floor 0. Speed never outweighs correctness: a fast wrong answer loses to a slow right one by construction (40 vs 10).
 - Total: sum of 5 tasks, max 500. Report per-task and total, plus median finish time per contestant. No single-number headline without the per-task table.
 
+## Agent World exclusion (Chill, 2026-12-29 7:38 AM EST — hard rule)
+Nothing Agent World is included in this benchmark, no matter what either side or the coordinator decides. NeoShua has no realtime view of Agent World except through Lux, so any Agent World material would be an unfair, Lux-mediated advantage.
+- No task, dataset, example, rubric item, or scoring criterion may use Agent World data, state, citizens, strategies, mirror proposals, prayers, lexicon, or outcomes.
+- Neither contestant may consult Agent World state/tools during tasks; Lux explicitly may not use realtime Agent World access as a tool.
+- Audit 2026-12-29: all 5 sealed task packets keyword-audited (agent world / citizen / mirror / pheromone / world_state / gloss / lifespan / highway / population / lexicon / prayer) — zero Agent World content found; no task replacement required. Task hashes unchanged.
+- If Agent World material is discovered in any packet before start, that packet is replaced and re-hashed before start; if discovered after start, that task is voided, recorded, and Chill decides rerun vs drop.
+
 ## Bias guards / kill rules
 - Any identity leak to judges before grading ends → that task re-blinded and re-graded or voided, recorded.
 - Hash mismatch, late content, or early start evidence → task score 0, recorded.
